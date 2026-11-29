@@ -203,7 +203,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
 // Christmas clip art: a strip at the top of main, before each section heading, and above the footer
 document.addEventListener('DOMContentLoaded', () => {
-  const art = ['tree', 'bell', 'gift', 'candycane', 'star', 'wreath'];
+  const art = ['tree', 'bell', 'gift', 'star', 'wreath'];
   let n = 0;
   const strip = (items) => {
     const d = document.createElement('div');
@@ -217,13 +217,13 @@ document.addEventListener('DOMContentLoaded', () => {
     });
     return d;
   };
-  const pick = () => [art[n++ % 6], art[n++ % 6], art[n++ % 6]];
+  const pick = () => [art[n++ % 5], art[n++ % 5], art[n++ % 5]];
   const main = document.querySelector('main');
   if (main) {
     main.prepend(strip(pick()));
     main.querySelectorAll(':scope h2.text-3xl, :scope > div > h2.text-3xl').forEach(h => {
       if (h.closest('.bg-gradient-to-r')) return;
-      h.parentNode.insertBefore(strip([art[n++ % 6]]), h);
+      h.parentNode.insertBefore(strip([art[n++ % 5]]), h);
     });
   }
   const footer = document.querySelector('body > footer');
