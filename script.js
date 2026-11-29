@@ -211,7 +211,7 @@ document.addEventListener('DOMContentLoaded', () => {
     d.setAttribute('aria-hidden', 'true');
     items.forEach(a => {
       const i = document.createElement('img');
-      i.src = 'clipart/' + a + '.svg';
+      i.src = 'clipart/' + a + '.svg?v=2';
       i.alt = '';
       d.appendChild(i);
     });
@@ -230,7 +230,7 @@ document.addEventListener('DOMContentLoaded', () => {
   if (footer) footer.before(strip(art));
   ['left', 'right'].forEach((side, k) => {
     const c = document.createElement('img');
-    c.src = 'clipart/' + (k ? 'gift' : 'tree') + '.svg';
+    c.src = 'clipart/' + (k ? 'gift' : 'tree') + '.svg?v=2';
     c.alt = '';
     c.setAttribute('aria-hidden', 'true');
     c.className = 'xmas-corner xmas-' + side;
