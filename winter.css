@@ -61,6 +61,6 @@ footer {
 .xmas-left { left: 8px; }
 .xmas-right { right: 8px; }
 
-@media (max-width: 640px) {
+@media (max-width: 1100px) {
   .xmas-corner { display: none; }
 }
