@@ -200,3 +200,40 @@ document.addEventListener('DOMContentLoaded', () => {
   }
   document.body.appendChild(layer);
 });
+
+// Christmas clip art: a strip at the top of main, before each section heading, and above the footer
+document.addEventListener('DOMContentLoaded', () => {
+  const art = ['tree', 'bell', 'gift', 'candycane', 'star', 'wreath'];
+  let n = 0;
+  const strip = (items) => {
+    const d = document.createElement('div');
+    d.className = 'xmas-strip';
+    d.setAttribute('aria-hidden', 'true');
+    items.forEach(a => {
+      const i = document.createElement('img');
+      i.src = 'clipart/' + a + '.svg';
+      i.alt = '';
+      d.appendChild(i);
+    });
+    return d;
+  };
+  const pick = () => [art[n++ % 6], art[n++ % 6], art[n++ % 6]];
+  const main = document.querySelector('main');
+  if (main) {
+    main.prepend(strip(pick()));
+    main.querySelectorAll(':scope h2.text-3xl, :scope > div > h2.text-3xl').forEach(h => {
+      if (h.closest('.bg-gradient-to-r')) return;
+      h.parentNode.insertBefore(strip([art[n++ % 6]]), h);
+    });
+  }
+  const footer = document.querySelector('body > footer');
+  if (footer) footer.before(strip(art));
+  ['left', 'right'].forEach((side, k) => {
+    const c = document.createElement('img');
+    c.src = 'clipart/' + (k ? 'gift' : 'tree') + '.svg';
+    c.alt = '';
+    c.setAttribute('aria-hidden', 'true');
+    c.className = 'xmas-corner xmas-' + side;
+    document.body.appendChild(c);
+  });
+});

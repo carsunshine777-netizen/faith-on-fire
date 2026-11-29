@@ -36,3 +36,31 @@ footer {
 @media (prefers-reduced-motion: reduce) {
   #snow-layer { display: none; }
 }
+
+.xmas-strip {
+  display: flex;
+  justify-content: center;
+  gap: 1.5rem;
+  margin: 1rem auto;
+}
+
+.xmas-strip img {
+  height: 48px;
+  width: auto;
+}
+
+.xmas-corner {
+  position: fixed;
+  bottom: 0;
+  height: 90px;
+  width: auto;
+  pointer-events: none;
+  z-index: 30;
+}
+
+.xmas-left { left: 8px; }
+.xmas-right { right: 8px; }
+
+@media (max-width: 640px) {
+  .xmas-corner { display: none; }
+}
